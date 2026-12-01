@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilhas eletroquímicas</title>
+<meta name="description" content="Trabalho escolar sobre pilhas eletroquímicas: funcionamento, pilha de Daniell, tipos, impactos ambientais e descarte correto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7FAFC; --bg2:#FFFFFF; --cy:#00B8D4; --cy-d:#008CA3;
+  --tx:#172B3A; --tx2:#64748B; --bd:#E2E8F0;
+  --display:"Syne",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);background:var(--bg);color:var(--tx);line-height:1.65;font-size:1.0625rem;overflow-x:hidden}
+a{color:var(--cy-d)}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* Navbar */
+header{position:sticky;top:0;z-index:20;background:rgba(247,250,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.brand i{width:12px;height:22px;border-radius:3px;background:var(--cy);position:relative;display:inline-block}
+.brand i::before{content:"";position:absolute;left:3px;top:-4px;width:6px;height:4px;background:var(--cy-d);border-radius:2px 2px 0 0}
+nav ul{list-style:none;padding:0;display:flex;gap:1.6rem}
+nav a{color:var(--tx2);text-decoration:none;font-size:.95rem;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover,nav a.on{color:var(--tx);border-color:var(--cy)}
+.burger{display:none;background:none;border:1px solid var(--bd);border-radius:8px;width:44px;height:44px;cursor:pointer;color:var(--tx)}
+.burger span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{padding:clamp(3rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em}
+.hero p.lead{margin-top:1.4rem;max-width:34rem;color:var(--tx2);font-size:1.15rem}
+.btns{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--cy);transition:transform .2s,background .2s,box-shadow .2s}
+.btn.p{background:var(--cy);color:#04222a}
+.btn.p:hover{background:var(--cy-d);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px -8px var(--cy-d)}
+.btn.s{color:var(--cy-d);background:transparent}
+.btn.s:hover{background:rgba(0,184,212,.08);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.fig{background:var(--bg2);border:1px solid var(--bd);border-radius:18px;padding:1rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:.85rem;color:var(--tx2);padding:.4rem .5rem .2rem}
+.load{opacity:0;transform:translateY(14px);animation:in .8s cubic-bezier(.2,.7,.2,1) forwards}
+.load:nth-child(2){animation-delay:.12s}.load:nth-child(3){animation-delay:.24s}
+.hero .fig{animation-delay:.3s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* Sections */
+section{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--bd)}
+section.alt{background:var(--bg2)}
+.head{max-width:40rem;margin-bottom:2.5rem}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.02em}
+.head p{margin-top:.9rem;color:var(--tx2)}
+h3{font-family:var(--display);font-weight:700;font-size:1.3rem;margin-bottom:.6rem}
+.grid{display:grid;gap:1.25rem}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:1.6rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+section.alt .card{background:var(--bg)}
+.card:hover{transform:translateY(-3px);border-color:var(--cy);box-shadow:0 12px 26px -18px rgba(23,43,58,.5)}
+.card p{color:var(--tx2)}
+.pole{display:inline-block;font-weight:600;font-size:.85rem;padding:.15rem .7rem;border-radius:99px;margin-bottom:.8rem;border:1px solid var(--cy);color:var(--cy-d)}
+.pole.neg{border-color:var(--tx2);color:var(--tx)}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:1rem;max-width:44rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:1rem}
+.steps li::before{content:counter(s);width:2.4rem;height:2.4rem;border-radius:50%;background:var(--cy);color:#04222a;font-family:var(--display);font-weight:700;display:grid;place-items:center}
+.eq{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,3.2vw,2rem);background:var(--tx);color:#fff;border-radius:14px;padding:1.4rem 1.6rem;margin:1.5rem 0;overflow-x:auto;white-space:nowrap}
+.eq b{color:var(--cy)}
+sup{font-size:.6em}
+.list{list-style:none;padding:0;display:grid;gap:.9rem}
+.list li{display:grid;grid-template-columns:minmax(8.5rem,11rem) 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--bd)}
+.list strong{font-family:var(--display);font-size:1.1rem}
+.list span{color:var(--tx2)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.callout{border-left:4px solid var(--cy);padding:.4rem 0 .4rem 1.2rem;max-width:40rem}
+footer{background:var(--tx);color:#cbd5e1;padding:2.5rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer strong{font-family:var(--display);color:#fff}
+
+/* Responsivo */
+@media(max-width:860px){
+  .hero .wrap,.split{grid-template-columns:1fr;gap:2rem}
+  .g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:64px;background:var(--bg2);border-bottom:1px solid var(--bd);max-height:0;overflow:hidden;transition:max-height .35s ease}
+  nav.open{max-height:380px}
+  nav ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}
+  nav a{display:block;padding:.7rem 0;border:0}
+  .list li{grid-template-columns:1fr;gap:.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .load{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#topo"><i></i>Pilhas</a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#funcionamento">Funcionamento</a></li>
+        <li><a href="#daniell">Pilha de Daniell</a></li>
+        <li><a href="#tipos">Tipos</a></li>
+        <li><a href="#ambiente">Meio ambiente</a></li>
+        <li><a href="#conclusao">Conclusão</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero" style="border:0">
+  <div class="wrap">
+    <div>
+      <h1 class="load">Pilhas eletroquímicas</h1>
+      <p class="lead load">As pilhas estão presentes em muitos objetos do nosso cotidiano e são responsáveis por transformar energia química em energia elétrica. Seu funcionamento depende de reações químicas que envolvem a transferência de elétrons.</p>
+      <div class="btns load">
+        <a class="btn p" href="#funcionamento">Entender como funciona</a>
+        <a class="btn s" href="#ambiente">Descarte correto</a>
+      </div>
+    </div>
+    <figure class="fig load">
+      <svg viewBox="0 0 480 360" role="img" aria-labelledby="ft fd">
+        <title id="ft">Esquema de uma pilha de Daniell</title>
+        <desc id="fd">Dois recipientes, um com zinco e outro com cobre, ligados por um fio e por uma ponte salina. Elétrons percorrem o fio do zinco para o cobre.</desc>
+        <defs>
+          <path id="fio" d="M110 150 V60 H370 V150"/>
+          <path id="ion" d="M205 215 V250 H275 V215" />
+        </defs>
+        <!-- soluções -->
+        <rect x="50" y="170" width="150" height="150" rx="10" fill="#E6F7FA" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="280" y="170" width="150" height="150" rx="10" fill="#E6F7FA" stroke="#CBD5E1" stroke-width="2"/>
+        <!-- eletrodos -->
+        <rect x="95" y="140" width="30" height="150" rx="4" fill="#94A3B8"/>
+        <rect x="355" y="140" width="30" height="150" rx="4" fill="#C8873A"/>
+        <!-- ponte salina -->
+        <path d="M170 170 V130 H310 V170" fill="none" stroke="#008CA3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+        <!-- fio -->
+        <use href="#fio" fill="none" stroke="#172B3A" stroke-width="3"/>
+        <!-- elétrons -->
+        <g fill="#00B8D4">
+          <circle r="6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0s"><mpath href="#fio"/></animateMotion></circle>
+          <circle r="6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="-1.2s"><mpath href="#fio"/></animateMotion></circle>
+          <circle r="6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="-2.4s"><mpath href="#fio"/></animateMotion></circle>
+        </g>
+        <text x="240" y="48" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#172B3A">elétrons (e⁻)</text>
+        <text x="110" y="345" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#172B3A" font-weight="600">Zn · ânodo (−)</text>
+        <text x="370" y="345" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#172B3A" font-weight="600">Cu · cátodo (+)</text>
+        <text x="240" y="122" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#008CA3">ponte salina</text>
+      </svg>
+      <figcaption>Esquema simplificado da pilha de Daniell. Os elétrons saem do zinco e chegam ao cobre.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="funcionamento" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>O que são pilhas eletroquímicas?</h2>
+      <p>São dispositivos que transformam energia química em energia elétrica por meio de reações químicas chamadas de oxirredução.</p>
+    </div>
+    <div class="split">
+      <div>
+        <h3>Como funciona uma pilha?</h3>
+        <p style="color:var(--tx2);margin-bottom:1.6rem">A pilha funciona através da transferência de elétrons entre duas regiões chamadas eletrodos. Os elétrons saem do ânodo e seguem por um fio condutor até o cátodo, produzindo corrente elétrica.</p>
+        <h3>O que é ponte salina?</h3>
+        <p style="color:var(--tx2)">É um componente que conecta as duas soluções de uma pilha, permitindo a passagem de íons e mantendo o equilíbrio elétrico para que a reação continue.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="pole neg">Polo negativo</span><h3>Ânodo</h3><p>Eletrodo onde ocorre a oxidação e a perda de elétrons.</p></div>
+        <div class="card"><span class="pole">Polo positivo</span><h3>Cátodo</h3><p>Eletrodo onde ocorre a redução e o recebimento de elétrons.</p></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:3rem">
+      <div class="card"><h3>Oxidação</h3><p>Perda de elétrons.</p></div>
+      <div class="card"><h3>Redução</h3><p>Ganho de elétrons.</p></div>
+    </div>
+    <p class="callout" style="margin-top:1.5rem">Esses dois processos acontecem simultaneamente durante o funcionamento da pilha.</p>
+  </div>
+</section>
+
+<section id="daniell">
+  <div class="wrap">
+    <div class="head">
+      <h2>Como funciona a pilha de Daniell?</h2>
+      <p>É uma pilha formada por zinco e cobre, mergulhados em soluções químicas. O zinco perde elétrons, que passam pelo fio até o cobre. Nesse processo, ocorre a transformação de energia química em elétrica.</p>
+    </div>
+    <h3>Reação total</h3>
+    <div class="eq" role="math" aria-label="Zn mais Cu 2 mais produz Zn 2 mais mais Cu">Zn + Cu<sup>2+</sup> <b>&rarr;</b> Zn<sup>2+</sup> + Cu</div>
+    <p class="callout">Sua tensão aproximada é de <strong>1,10 V</strong>.</p>
+  </div>
+</section>
+
+<section id="tipos" class="alt">
+  <div class="wrap">
+    <div class="head"><h2>Principais tipos de pilhas</h2></div>
+    <ul class="list">
+      <li><strong>Zinco-carbono</strong><span>Utilizadas em controles e relógios.</span></li>
+      <li><strong>Alcalinas</strong><span>Utilizadas em lanternas e brinquedos.</span></li>
+      <li><strong>Lítio</strong><span>Presentes em diversos equipamentos eletrônicos.</span></li>
+      <li><strong>Recarregáveis</strong><span>Podem ser utilizadas várias vezes após a recarga.</span></li>
+      <li><strong>Botão</strong><span>Utilizadas em relógios e calculadoras.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ambiente">
+  <div class="wrap">
+    <div class="head"><h2>Pilhas e meio ambiente</h2></div>
+    <div class="grid g2">
+      <div class="card"><h3>Impactos ambientais</h3><p>O descarte inadequado de pilhas pode liberar substâncias prejudiciais ao ambiente, contaminando o solo e a água e causando riscos aos animais, às plantas e à saúde humana.</p></div>
+      <div class="card"><h3>Descarte correto</h3><p>As pilhas usadas devem ser entregues em pontos de coleta específicos, como supermercados e estabelecimentos participantes da logística reversa. Elas não devem ser jogadas no lixo comum ou na natureza.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head"><h2>Importância das pilhas para a sociedade</h2></div>
+    <p style="max-width:42rem;color:var(--tx2)">As pilhas são importantes porque fornecem energia para diversos equipamentos, como controles, brinquedos, relógios, lanternas e aparelhos eletrônicos. Elas facilitam o cotidiano e contribuem para o desenvolvimento tecnológico.</p>
+  </div>
+</section>
+
+<section id="conclusao">
+  <div class="wrap">
+    <div class="head"><h2>Conclusão</h2></div>
+    <p class="callout" style="font-size:1.2rem">Concluímos que as pilhas são fundamentais para a sociedade moderna, pois permitem o funcionamento de diversos aparelhos eletrônicos. Também aprendemos que seu descarte correto é essencial para evitar a contaminação do meio ambiente.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Pilhas eletroquímicas</strong><br>Trabalho escolar de Química</div>
+    <div><a href="#topo" style="color:#7ee7f5">Voltar ao topo</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('menu');
+  function toggle(open){n.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')}
+  b.addEventListener('click',function(){toggle(!n.classList.contains('open'))});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A')toggle(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
+  var links=[].slice.call(n.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}
+    })},{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
